@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://0.peerjs.com wss://0.peerjs.com; media-src 'self' blob: mediastream:">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DeskLink">
+<title>DeskLink</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body>
+<main id="home">
+  <div class="brand"><img src="logo.svg" alt="">DeskLink</div>
+  <header><p>Hello,</p><input id="name" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Your name, shown on the PC"></header>
+  <p id="install" class="card tip" hidden></p>
+  <section class="card pcs" id="mine" hidden><h2>Your PC</h2><ul id="pcs"></ul></section>
+  <form class="card code" id="connect">
+    <h2 id="code-title">Connect with a code</h2>
+    <input id="target" placeholder="ABC DEF 234" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Code shown on the PC">
+    <p>Type the code shown in DeskLink on the PC.</p>
+    <button id="go">Connect</button>
+  </form>
+  <p id="state" role="status"></p>
+  <button id="cancel" class="quiet" hidden>Cancel</button>
+</main>
+
+<div id="viewer" hidden>
+  <div class="bar"><strong id="remote"></strong><span id="ping"></span><span class="gap"></span>
+    <select id="screens" aria-label="Screen to show" hidden></select>
+    <button id="keys">Keyboard</button><button id="leave" class="stop">Close</button></div>
+  <div id="stage"><video id="video" autoplay muted playsinline></video><p id="waiting">Starting the picture…</p></div>
+  <div id="keybar" hidden>
+    <button data-mod="ControlLeft">Ctrl</button><button data-mod="AltLeft">Alt</button><button data-mod="ShiftLeft">Shift</button><button data-key="MetaLeft">Win</button>
+    <button data-key="Escape">Esc</button><button data-key="Tab">Tab</button><button data-key="Delete">Del</button>
+    <button data-key="ArrowLeft" aria-label="Left">←</button><button data-key="ArrowUp" aria-label="Up">↑</button><button data-key="ArrowDown" aria-label="Down">↓</button><button data-key="ArrowRight" aria-label="Right">→</button>
+  </div>
+  <textarea id="typing" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type on the PC"></textarea>
+  <div id="guide"><div class="card"><h2>How to use it</h2>
+    <dl><dt>Tap</dt><dd>Click</dd><dt>Hold</dt><dd>Right click</dd><dt>Hold, then move</dt><dd>Drag</dd><dt>Swipe</dt><dd>Scroll</dd><dt>Two fingers</dt><dd>Zoom and move the view</dd></dl>
+    <button id="understood">Got it</button></div></div>
+</div>
+<script src="peerjs.min.js"></script>
+<script src="secure.js"></script>
+<script src="link.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>
